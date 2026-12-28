@@ -14,6 +14,5 @@ Thumbs.db
 desktop.ini
 
 # 编辑器
-.idea/
 .vscode/
 *.swp
