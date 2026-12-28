@@ -1,0 +1,19 @@
+# 依赖与缓存
+node_modules/
+.pnpm-store/
+
+# 测试 / 录屏临时产物
+.screenshots/
+.tmp/
+*.tmp
+
+# 日志与系统文件
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 编辑器
+.idea/
+.vscode/
+*.swp

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#FFF6E8">
+<title>捏捏糯糯</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/collection.css">
+<link rel="stylesheet" href="css/stickers.css">
+</head>
+<body>
+<div id="app" class="app">
+  <div id="share-banner" class="share-banner" role="status"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <h1 class="brand-title">捏捏糯糯</h1>
+      <p class="brand-sub">冬日暖手小团子</p>
+    </div>
+    <div class="top-actions">
+      <button id="btn-share" type="button" class="icon-btn" data-action="share-app" aria-label="分享给朋友">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.2" cy="12" r="2.6"/><circle cx="17.4" cy="6" r="2.6"/><circle cx="17.4" cy="18" r="2.6"/><path d="M8.5 10.8l6.6-3.6M8.5 13.2l6.6 3.6"/></svg>
+      </button>
+      <button id="btn-sound" type="button" class="icon-btn" data-action="toggle-sound" aria-label="关闭音效" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.6h3.3L12 5.6v12.8L7.3 14.4H4z"/><path class="ic-wave" d="M15.4 9.3a3.9 3.9 0 0 1 0 5.4M17.9 6.9a7.3 7.3 0 0 1 0 10.2"/><path class="ic-slash" d="M15.4 9.6l5.2 4.8M20.6 9.6l-5.2 4.8"/></svg>
+      </button>
+      <button id="btn-help" type="button" class="icon-btn" data-action="open-help" aria-label="玩法小贴士">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.5a2.8 2.8 0 1 1 4.2 2.4c-.9.5-1.5 1.1-1.5 2.1"/><circle cx="12" cy="16.9" r="0.7" fill="currentColor" stroke="none"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <section class="hud" aria-label="糯糯的状态">
+    <div class="hud-card">
+      <div class="level-row">
+        <span class="level-pill"><span class="level-dot" id="level-dot">1</span><span id="level-name">软团新手</span></span>
+        <span class="exp-text" id="exp-text">亲密值 0 / 20</span>
+      </div>
+      <div class="exp-track" role="progressbar" aria-label="亲密值进度"><div class="exp-fill" id="exp-fill"></div></div>
+      <p class="daily-line" id="daily-line">今天想被多摸几下头。</p>
+      <p class="task-line"><span class="task-label">今日小任务</span><span id="task-text"></span></p>
+    </div>
+  </section>
+
+  <main id="stage" class="stage">
+    <canvas id="scene" aria-label="糯糯的软团角色：按住捏扁，拖动拉长，在头顶左右划过摸头，轻点一下戳一戳"></canvas>
+    <div id="bubble" class="bubble" role="status" aria-live="polite"></div>
+    <div id="hint" class="hint">按住捏一捏 · 拖动拉一拉 · 头顶摸一摸</div>
+    <div id="coach" class="coach" aria-hidden="true">
+      <div class="coach-text">把手放上来，轻轻捏一下</div>
+    </div>
+  </main>
+
+  <footer class="dock">
+    <button type="button" class="dock-btn" data-action="open-feed">
+      <canvas class="dock-icon" data-icon="feed" aria-hidden="true"></canvas>
+      <span>喂一口</span>
+    </button>
+    <button type="button" class="dock-btn" data-action="open-dress">
+      <canvas class="dock-icon" data-icon="dress" aria-hidden="true"></canvas>
+      <span>换装扮</span>
+    </button>
+    <button type="button" class="dock-btn" data-action="open-collection">
+      <canvas class="dock-icon" data-icon="book" aria-hidden="true"></canvas>
+      <span>软团手账</span>
+    </button>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div id="screen-help" class="screen" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="help-title">
+      <div class="sheet-head">
+        <h2 id="help-title">玩法小贴士</h2>
+        <button type="button" class="sheet-close" data-close aria-label="关闭"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="sheet-body">
+        <ul class="help-list">
+          <li><b>捏一捏</b><span>按住糯糯不动，就会咕叽一声被捏扁。</span></li>
+          <li><b>拉一拉</b><span>按住往外拖，身子会被拉长，松手还会弹三下。</span></li>
+          <li><b>摸摸头</b><span>在头顶左右划过，糯糯会眯起眼睛冒小爱心。</span></li>
+          <li><b>戳一戳</b><span>轻点一下会弹起来，连着戳六下会气鼓鼓。</span></li>
+          <li><b>喂一口</b><span>每天可以喂三口小食，喂饱会变成圆滚滚。</span></li>
+          <li><b>换装扮</b><span>提升亲密等级，解锁红围巾、毛线帽和云朵披风。</span></li>
+          <li><b>每日小笺</b><span>每天来看看今日心情，完成小任务能得亲密值。</span></li>
+        </ul>
+        <p class="help-foot">安静放着十五秒，糯糯会抱着云朵打瞌睡。</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="screen-feed" class="screen" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="feed-title">
+      <div class="sheet-head">
+        <h2 id="feed-title">喂糯糯一口</h2>
+        <button type="button" class="sheet-close" data-close aria-label="关闭"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <p class="sheet-status" id="feed-status"></p>
+      <div class="food-grid" id="feed-grid"></div>
+    </div>
+  </div>
+
+  <div id="screen-dress" class="screen" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dress-title">
+      <div class="sheet-head">
+        <h2 id="dress-title">给糯糯换装扮</h2>
+        <button type="button" class="sheet-close" data-close aria-label="关闭"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <p class="sheet-status">换上喜欢的饰品，亲密值加三，还能解锁亮晶晶表情</p>
+      <div class="dress-grid" id="dress-grid"></div>
+    </div>
+  </div>
+
+  <div id="screen-collection" class="screen" aria-hidden="true">
+    <div class="sheet collection-sheet" role="dialog" aria-modal="true" aria-labelledby="collection-title">
+      <div class="sheet-head">
+        <h2 id="collection-title">软团手账</h2>
+        <button type="button" class="sheet-close" data-action="close-collection" aria-label="关闭"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="collection-tabs" role="tablist" aria-label="手账分类">
+        <button type="button" class="collection-tab active" role="tab" id="collection-tab-expressions" data-tab="expressions" aria-selected="true" aria-controls="collection-panel-expressions">表情图鉴</button>
+        <button type="button" class="collection-tab" role="tab" id="collection-tab-accessories" data-tab="accessories" aria-selected="false" aria-controls="collection-panel-accessories">饰品衣橱</button>
+        <button type="button" class="collection-tab" role="tab" id="collection-tab-diary" data-tab="diary" aria-selected="false" aria-controls="collection-panel-diary">今日手账</button>
+      </div>
+      <div id="collection-panel-expressions" class="collection-panel active" role="tabpanel" aria-labelledby="collection-tab-expressions"></div>
+      <div id="collection-panel-accessories" class="collection-panel" role="tabpanel" aria-labelledby="collection-tab-accessories"></div>
+      <div id="collection-panel-diary" class="collection-panel" role="tabpanel" aria-labelledby="collection-tab-diary"></div>
+    </div>
+  </div>
+
+  <div id="screen-collection-stub" class="screen" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="collection-title">
+      <div class="sheet-head">
+        <h2 id="collection-title">软团手账</h2>
+        <button type="button" class="sheet-close" data-close aria-label="关闭"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="sheet-body">
+        <p class="stub-text">手账小屋正在布置中，先多捏捏糯糯，把今天的心情收进口袋吧。</p>
+        <button type="button" class="btn-primary" data-close>先去贴贴</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="screen-notice" class="screen" aria-hidden="true">
+    <div class="sheet notice-sheet" role="dialog" aria-modal="true" aria-labelledby="notice-title">
+      <h2 id="notice-title">提示</h2>
+      <p id="notice-body"></p>
+      <button type="button" class="btn-primary" id="notice-ok" data-close>知道啦</button>
+    </div>
+  </div>
+
+  <div id="screen-levelup" class="screen" aria-hidden="true">
+    <div class="sheet levelup-sheet" role="dialog" aria-modal="true" aria-labelledby="levelup-level">
+      <div class="levelup-badge">升级啦</div>
+      <h2 id="levelup-level">第2级</h2>
+      <p class="levelup-name" id="levelup-name">捏捏学徒</p>
+      <p class="levelup-unlock" id="levelup-unlock">解锁新饰品：红围巾</p>
+      <div class="levelup-actions">
+        <button type="button" class="btn-primary" id="levelup-dress">去看看新装扮</button>
+        <button type="button" class="btn-ghost" id="levelup-ok">继续贴贴</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/platform.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/collection.js"></script>
+<script src="js/stickers.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

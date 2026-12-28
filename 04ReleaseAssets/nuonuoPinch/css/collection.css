@@ -1,0 +1,181 @@
+/* 捏捏糯糯 · 软团手账（图鉴与拍立得手账页）样式 */
+
+.collection-sheet {
+  max-height: 88%;
+}
+
+.collection-tabs {
+  display: flex;
+  gap: 6px;
+  background: #FFF1E1;
+  border: 1.5px solid #F8E2CD;
+  border-radius: 999px;
+  padding: 5px;
+  margin: 4px 0 12px;
+}
+
+.collection-tab {
+  flex: 1 1 0;
+  border: none;
+  background: transparent;
+  padding: 8px 0;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink-soft);
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.collection-tab.active {
+  background: #FFFDF9;
+  color: var(--coral-deep);
+  box-shadow: 0 2px 0 #F3D6BC;
+}
+
+.collection-panel {
+  display: none;
+}
+
+.collection-panel.active {
+  display: block;
+}
+
+.collection-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  padding-bottom: 4px;
+}
+
+.collection-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 4px 8px;
+  border-radius: 16px;
+  border: 2px solid var(--line);
+  background: #FFF9F0;
+  color: var(--ink);
+  min-height: 112px;
+}
+
+.collection-item.unlocked {
+  box-shadow: 0 3px 0 #F3DEC9;
+}
+
+.collection-item.equipped {
+  border-color: var(--coral);
+  background: #FFF4EE;
+  box-shadow: 0 3px 0 #FFCDBE;
+}
+
+.collection-item.locked {
+  background: #FBF3EA;
+  border-style: dashed;
+  border-color: #EBD6C2;
+}
+
+.collection-thumb {
+  width: 62px;
+  height: 62px;
+  display: block;
+  pointer-events: none;
+}
+
+.collection-item.locked .collection-thumb {
+  filter: grayscale(0.92);
+  opacity: 0.5;
+}
+
+.collection-name {
+  font-size: 12.5px;
+  font-weight: 800;
+  margin-top: 2px;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.collection-state {
+  font-size: 10.5px;
+  color: var(--ink-soft);
+  margin-top: 2px;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.collection-item.equipped .collection-state {
+  color: var(--coral-deep);
+  font-weight: 800;
+}
+
+.collection-item.locked .collection-state {
+  color: #B58F79;
+}
+
+.collection-hint {
+  font-size: 10px;
+  color: #B9947E;
+  text-align: center;
+  line-height: 1.3;
+  margin-top: 1px;
+}
+
+/* ---------- 今日手账 · 拍立得 ---------- */
+
+.diary-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+#collection-polaroid {
+  width: min(66vw, 250px);
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 18px;
+  box-shadow: 0 10px 24px rgba(170, 100, 60, 0.18);
+}
+
+.diary-note {
+  width: 100%;
+  background: #FFF7EE;
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.diary-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.diary-k {
+  flex: 0 0 auto;
+  background: var(--coral-soft);
+  color: #C95F4D;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-top: 1px;
+  white-space: nowrap;
+}
+
+.diary-v {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.collection-share {
+  margin-top: 2px;
+}
