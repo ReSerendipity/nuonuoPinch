@@ -29,7 +29,7 @@
 ## 二、目录结构
 
 ```
-nuonuoPinch/
+Nuonuo-Pinch/
 ├─ README.md                      本文件
 ├─ 01Planning/
 │  ├─ 01-eventRulesAndPlatformConstraints.md      B1/B2 规则与互动空间硬约束快照
@@ -53,10 +53,10 @@ nuonuoPinch/
 │  └─ tools/                     build.cjs 构建打包、recordDemo.cjs 录屏
 ├─ 03DeployBuild/                 构建产物（13 文件 166,707 字节，可直接上传/部署）
 ├─ 04ReleaseAssets/
-│  ├─ nuonuoPinch.zip            发布用 zip（49,018 字节，≤ 8 MB，包内全 ASCII 文件名）
+│  ├─ Nuonuo-Pinch.zip            发布用 zip（49,018 字节，≤ 8 MB，包内全 ASCII 文件名）
 │  ├─ publishIcon300x300.png         抖音互动空间发布图标
 │  ├─ screenshots/                26 张 2x 清晰成品截图（含贴纸台 25、贴纸小盒 26）
-│  ├─ demoVideos/                 nuonuoPinchRemakeDemo.mp4（1 分 10 秒重制版）与 nuonuoPinchDemo.mp4（33.2 秒旧版试玩录屏）
+│  ├─ demoVideos/                 Nuonuo-PinchRemakeDemo.mp4（1 分 10 秒重制版）与 Nuonuo-PinchDemo.mp4（33.2 秒旧版试玩录屏）
 │  ├─ videoCovers/                竖版 3:4、横版 4:3 视频封面
 │  ├─ proofs/                     发布证明截图
 │  ├─ traeTaskStickerStudio.md       V3 增量任务书（整段可粘贴给 TRAE）
@@ -92,7 +92,7 @@ node test\collectionAcceptance.mjs
 $env:NODE_PATH = "C:\Users\Doro\AppData\Roaming\npm\node_modules\@playwright\cli\node_modules"
 node test\stickersAcceptance.mjs
 
-# 6) 构建与打包（同步 03DeployBuild + 生成 nuonuoPinch.zip）
+# 6) 构建与打包（同步 03DeployBuild + 生成 Nuonuo-Pinch.zip）
 node tools\build.cjs
 
 # 7) 重录演示视频
@@ -105,7 +105,7 @@ node tools\recordDemo.cjs
 ```powershell
 $h5 = "C:\Users\Doro\AppData\Local\Doubao\User Data\Default\.doubao\agent_mode\workspace\.sessions\38461252090877954\agents\m_0cwrzND2Tzw\interactive-space-skill\interactive-space\scripts\h5-validator"
 node $h5 --required index.html --max-size 8388608 "..\03DeployBuild"
-node $h5 --required index.html --max-size 8388608 "..\04ReleaseAssets\nuonuoPinch.zip"
+node $h5 --required index.html --max-size 8388608 "..\04ReleaseAssets\Nuonuo-Pinch.zip"
 ```
 
 ## 四、当前状态（2026-12-20 晚）
